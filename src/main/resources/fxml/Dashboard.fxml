@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.benedicts.footwear.controller.DashboardController">
+
+    <left>
+        <VBox prefWidth="230.0" styleClass="sidebar">
+            <Label text="Benedict's Footwear" styleClass="brand-title"/>
+            <Label text="JavaFX + PostgreSQL E-Commerce" styleClass="brand-subtitle"/>
+
+            <Label text="TRANSAKSI" styleClass="nav-section-label"/>
+            <Button text="Penjualan &amp; Riwayat" onAction="#openPenjualanView" styleClass="nav-button"/>
+
+            <Label text="PENGGUNA (PERSON)" styleClass="nav-section-label"/>
+            <Button text="Semua Person (Abstract)" onAction="#openPersonView" styleClass="nav-button"/>
+            <Button text="Kelola Buyer" onAction="#openBuyerView" styleClass="nav-button"/>
+            <Button text="Kelola Seller / Toko" onAction="#openSellerView" styleClass="nav-button"/>
+
+            <Label text="KATALOG PRODUK" styleClass="nav-section-label"/>
+            <Button text="Semua Produk (Abstract)" onAction="#openProdukView" styleClass="nav-button"/>
+            <Button text="Kaos Kaki" onAction="#openKaosKakiView" styleClass="nav-button"/>
+            <Button text="Alas Kaki (Abstract)" onAction="#openAlasKakiView" styleClass="nav-button"/>
+            <Button text="Sendal" onAction="#openSendalView" styleClass="nav-button"/>
+            <Button text="Sepatu" onAction="#openSepatuView" styleClass="nav-button"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label fx:id="dbStatusLabel" text="Checking DB..."/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentContainer"/>
+    </center>
+</BorderPane>

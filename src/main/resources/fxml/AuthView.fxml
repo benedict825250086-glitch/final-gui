@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.benedicts.footwear.controller.AuthController"
+            fitToWidth="true" fitToHeight="true"
+            styleClass="auth-scroll, auth-root">
+
+    <StackPane styleClass="auth-wrapper">
+        <padding>
+            <Insets top="36" right="28" bottom="36" left="28"/>
+        </padding>
+
+        <VBox prefWidth="500" maxWidth="520" maxHeight="-Infinity" spacing="20" styleClass="auth-card">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="BF" minWidth="-Infinity" styleClass="auth-brand-mark"/>
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="Benedict's Footwear" minHeight="-Infinity" wrapText="true" styleClass="auth-brand-title"/>
+                    <Label fx:id="roleSubtitleLabel" text="Belanja koleksi sepatu, sendal, dan kaos kaki." minHeight="-Infinity" wrapText="true" styleClass="auth-brand-sub"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="4" styleClass="segmented-bar">
+                <Button fx:id="buyerPortalBtn" text="Pembeli" onAction="#selectBuyerPortal" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="segmented-btn, segmented-btn-active"/>
+                <Button fx:id="sellerPortalBtn" text="Penjual" onAction="#selectSellerPortal" maxWidth="Infinity" HBox.hgrow="ALWAYS" styleClass="segmented-btn"/>
+            </HBox>
+
+            <VBox fx:id="buyerPortalPane" spacing="16">
+                <HBox spacing="14">
+                    <Button fx:id="buyerLoginTabBtn" text="Masuk" onAction="#showBuyerLoginTab" styleClass="mode-tab, mode-tab-active"/>
+                    <Button fx:id="buyerRegisterTabBtn" text="Daftar Akun Baru" onAction="#showBuyerRegisterTab" styleClass="mode-tab"/>
+                </HBox>
+
+                <Separator styleClass="soft-divider"/>
+
+                <VBox fx:id="buyerLoginBox" spacing="13">
+                    <VBox spacing="5">
+                        <Label text="Username atau Email" styleClass="field-label"/>
+                        <TextField fx:id="buyerLoginUserField" promptText="Masukkan username atau email" onAction="#handleBuyerLogin" styleClass="auth-input"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Password" styleClass="field-label"/>
+                        <PasswordField fx:id="buyerLoginPassField" promptText="Masukkan password" onAction="#handleBuyerLogin" styleClass="auth-input"/>
+                    </VBox>
+
+                    <Label fx:id="buyerLoginErrorLabel" wrapText="true" styleClass="error-label"/>
+
+                    <Button text="Masuk" onAction="#handleBuyerLogin" maxWidth="Infinity" styleClass="btn-primary, auth-submit-btn"/>
+                </VBox>
+
+                <VBox fx:id="buyerRegisterBox" spacing="12" visible="false" managed="false">
+                    <GridPane hgap="10" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Nama Lengkap" styleClass="field-label"/>
+                            <TextField fx:id="buyerRegNamaField" promptText="Nama lengkap"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="No. Handphone" styleClass="field-label"/>
+                            <TextField fx:id="buyerRegNoHpField" promptText="08xxxxxxxxxx"/>
+                        </VBox>
+
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="Email" styleClass="field-label"/>
+                            <TextField fx:id="buyerRegEmailField" promptText="nama@email.com"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="Username" styleClass="field-label"/>
+                            <TextField fx:id="buyerRegUsernameField" promptText="Username unik"/>
+                        </VBox>
+
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="2">
+                            <Label text="Alamat Pengiriman" styleClass="field-label"/>
+                            <TextField fx:id="buyerRegAlamatField" promptText="Alamat lengkap pengiriman"/>
+                        </VBox>
+
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                            <Label text="Password" styleClass="field-label"/>
+                            <PasswordField fx:id="buyerRegPassField" promptText="Minimal 6 karakter"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                            <Label text="Konfirmasi Password" styleClass="field-label"/>
+                            <PasswordField fx:id="buyerRegConfirmField" promptText="Ulangi password" onAction="#handleBuyerRegister"/>
+                        </VBox>
+                    </GridPane>
+
+                    <Label fx:id="buyerRegErrorLabel" wrapText="true" styleClass="error-label"/>
+
+                    <Button text="Daftar sebagai Pembeli" onAction="#handleBuyerRegister" maxWidth="Infinity" styleClass="btn-primary, auth-submit-btn"/>
+                </VBox>
+            </VBox>
+
+            <VBox fx:id="sellerPortalPane" spacing="16" visible="false" managed="false">
+                <HBox spacing="14">
+                    <Button fx:id="sellerLoginTabBtn" text="Masuk" onAction="#showSellerLoginTab" styleClass="mode-tab, mode-tab-active"/>
+                    <Button fx:id="sellerRegisterTabBtn" text="Daftar Toko Baru" onAction="#showSellerRegisterTab" styleClass="mode-tab"/>
+                </HBox>
+
+                <Separator styleClass="soft-divider"/>
+
+                <VBox fx:id="sellerLoginBox" spacing="13">
+                    <VBox spacing="5">
+                        <Label text="Username atau Email" styleClass="field-label"/>
+                        <TextField fx:id="sellerLoginUserField" promptText="Masukkan username atau email toko" onAction="#handleSellerLogin" styleClass="auth-input"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text="Password" styleClass="field-label"/>
+                        <PasswordField fx:id="sellerLoginPassField" promptText="Masukkan password" onAction="#handleSellerLogin" styleClass="auth-input"/>
+                    </VBox>
+
+                    <Label fx:id="sellerLoginErrorLabel" wrapText="true" styleClass="error-label"/>
+
+                    <Button text="Masuk ke Toko" onAction="#handleSellerLogin" maxWidth="Infinity" styleClass="btn-primary, auth-submit-btn"/>
+                </VBox>
+
+                <VBox fx:id="sellerRegisterBox" spacing="12" visible="false" managed="false">
+                    <GridPane hgap="10" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Nama Toko" styleClass="field-label"/>
+                            <TextField fx:id="sellerRegNamaTokoField" promptText="Nama toko"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Alamat Toko" styleClass="field-label"/>
+                            <TextField fx:id="sellerRegAlamatTokoField" promptText="Alamat toko"/>
+                        </VBox>
+
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="Nama Penjual" styleClass="field-label"/>
+                            <TextField fx:id="sellerRegNamaField" promptText="Nama pengelola"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="No. Handphone" styleClass="field-label"/>
+                            <TextField fx:id="sellerRegNoHpField" promptText="08xxxxxxxxxx"/>
+                        </VBox>
+
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                            <Label text="Email" styleClass="field-label"/>
+                            <TextField fx:id="sellerRegEmailField" promptText="toko@email.com"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                            <Label text="Username" styleClass="field-label"/>
+                            <TextField fx:id="sellerRegUsernameField" promptText="Username unik"/>
+                        </VBox>
+
+                        <VBox spacing="4" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                            <Label text="Password" styleClass="field-label"/>
+                            <PasswordField fx:id="sellerRegPassField" promptText="Minimal 6 karakter"/>
+                        </VBox>
+                        <VBox spacing="4" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                            <Label text="Konfirmasi Password" styleClass="field-label"/>
+                            <PasswordField fx:id="sellerRegConfirmField" promptText="Ulangi password" onAction="#handleSellerRegister"/>
+                        </VBox>
+                    </GridPane>
+
+                    <Label fx:id="sellerRegErrorLabel" wrapText="true" styleClass="error-label"/>
+
+                    <Button text="Daftar sebagai Penjual" onAction="#handleSellerRegister" maxWidth="Infinity" styleClass="btn-primary, auth-submit-btn"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </StackPane>
+</ScrollPane>

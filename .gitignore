@@ -1,0 +1,5 @@
+target/
+struk/
+.idea/
+*.iml
+.vscode/

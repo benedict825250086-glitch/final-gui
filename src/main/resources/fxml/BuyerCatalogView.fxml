@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns="http://javafx.com/javafx/21"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.benedicts.footwear.controller.BuyerCatalogController"
+           styleClass="buyer-page-outer" alignment="TOP_CENTER">
+
+    <VBox maxWidth="1360" spacing="14">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="Katalog Produk" styleClass="page-title"/>
+                <Label text="Pilih koleksi sepatu, sendal, dan kaos kaki favorit Anda." wrapText="true" minHeight="-Infinity" styleClass="page-subtitle"/>
+            </VBox>
+            <Button text="Buka Keranjang" minWidth="-Infinity" onAction="#handleOpenCart" styleClass="btn-primary"/>
+            <Button text="Refresh" minWidth="-Infinity" onAction="#handleRefresh" styleClass="btn-outline"/>
+        </HBox>
+
+        <VBox spacing="10" styleClass="card">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Cari nama produk, merk, warna, atau motif..." HBox.hgrow="ALWAYS"/>
+                <ComboBox fx:id="sortCombo" prefWidth="190" minWidth="165"/>
+            </HBox>
+
+            <HBox spacing="8" alignment="CENTER_LEFT">
+                <Button fx:id="catAllBtn" text="Semua" minWidth="-Infinity" onAction="#filterAll" styleClass="filter-chip, filter-chip-active"/>
+                <Button fx:id="catSepatuBtn" text="Sepatu" minWidth="-Infinity" onAction="#filterSepatu" styleClass="filter-chip"/>
+                <Button fx:id="catSendalBtn" text="Sendal" minWidth="-Infinity" onAction="#filterSendal" styleClass="filter-chip"/>
+                <Button fx:id="catKaosKakiBtn" text="Kaos Kaki" minWidth="-Infinity" onAction="#filterKaosKaki" styleClass="filter-chip"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="catalogSummaryLabel" minWidth="-Infinity" styleClass="page-subtitle"/>
+            </HBox>
+
+            <Label fx:id="toastLabel" minHeight="-Infinity" wrapText="true" styleClass="toast-success"/>
+        </VBox>
+
+        <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" styleClass="transparent-scroll">
+            <FlowPane fx:id="productGrid" hgap="16" vgap="16">
+                <padding>
+                    <Insets top="4" right="4" bottom="16" left="4"/>
+                </padding>
+            </FlowPane>
+        </ScrollPane>
+    </VBox>
+</StackPane>

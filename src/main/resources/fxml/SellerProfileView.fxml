@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.benedicts.footwear.controller.SellerProfileController"
+      styleClass="content-pane" spacing="14">
+
+    <VBox>
+        <Label text="Profil Toko" styleClass="page-title"/>
+        <Label text="Perbarui informasi toko, data pengelola, dan password akun Anda." wrapText="true" minHeight="-Infinity" styleClass="page-subtitle"/>
+    </VBox>
+
+    <HBox spacing="16" maxWidth="1040">
+        <VBox spacing="12" styleClass="card" HBox.hgrow="ALWAYS">
+            <Label text="Informasi Toko" styleClass="section-heading"/>
+
+            <VBox spacing="4">
+                <Label text="Nama Toko" styleClass="field-label"/>
+                <TextField fx:id="namaTokoField"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Alamat Toko" styleClass="field-label"/>
+                <TextField fx:id="alamatTokoField"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Nama Penjual" styleClass="field-label"/>
+                <TextField fx:id="namaField"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Email" styleClass="field-label"/>
+                <TextField fx:id="emailField"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="No. Handphone" styleClass="field-label"/>
+                <TextField fx:id="noHpField"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Username" styleClass="field-label"/>
+                <TextField fx:id="usernameField"/>
+            </VBox>
+
+            <Button text="Simpan Perubahan" minWidth="-Infinity" onAction="#handleSaveProfile" styleClass="btn-primary"/>
+        </VBox>
+
+        <VBox spacing="12" styleClass="card" prefWidth="400" minWidth="350">
+            <Label text="Ubah Password" styleClass="section-heading"/>
+            <Label text="Masukkan password saat ini terlebih dahulu untuk mengganti password baru." wrapText="true" minHeight="-Infinity" styleClass="page-subtitle"/>
+
+            <VBox spacing="4">
+                <Label text="Password Saat Ini" styleClass="field-label"/>
+                <PasswordField fx:id="oldPasswordField" promptText="Masukkan password saat ini"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Password Baru" styleClass="field-label"/>
+                <PasswordField fx:id="newPasswordField" promptText="Minimal 6 karakter"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label text="Konfirmasi Password Baru" styleClass="field-label"/>
+                <PasswordField fx:id="confirmPasswordField" promptText="Ulangi password baru"/>
+            </VBox>
+
+            <Button text="Perbarui Password" minWidth="-Infinity" onAction="#handleChangePassword" styleClass="btn-secondary"/>
+        </VBox>
+    </HBox>
+</VBox>

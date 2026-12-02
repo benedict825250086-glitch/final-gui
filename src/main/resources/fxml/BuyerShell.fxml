@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.benedicts.footwear.controller.BuyerShellController"
+            styleClass="buyer-root">
+
+    <top>
+        <StackPane styleClass="buyer-topbar-outer">
+            <HBox maxWidth="1360" alignment="CENTER_LEFT" spacing="18">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="BF" minWidth="-Infinity" styleClass="buyer-brand-badge"/>
+                    <VBox>
+                        <Label text="Benedict's Footwear" minWidth="-Infinity" styleClass="buyer-brand-title"/>
+                        <Label text="Toko Alas Kaki" minWidth="-Infinity" styleClass="buyer-brand-sub"/>
+                    </VBox>
+                </HBox>
+
+                <HBox spacing="6" alignment="CENTER_LEFT" style="-fx-padding: 0 0 0 18;">
+                    <Button fx:id="navCatalogBtn" text="Belanja" minWidth="-Infinity" onAction="#openCatalog" styleClass="buyer-nav-btn, buyer-nav-active"/>
+                    <Button fx:id="navCartBtn" text="Keranjang" minWidth="-Infinity" onAction="#openCart" styleClass="buyer-nav-btn"/>
+                    <Button fx:id="navOrdersBtn" text="Pesanan Saya" minWidth="-Infinity" onAction="#openOrders" styleClass="buyer-nav-btn"/>
+                    <Button fx:id="navProfileBtn" text="Profil Saya" minWidth="-Infinity" onAction="#openProfile" styleClass="buyer-nav-btn"/>
+                </HBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <VBox alignment="CENTER_RIGHT">
+                        <Label fx:id="buyerNameLabel" text="Pembeli" minWidth="-Infinity" styleClass="buyer-user-name"/>
+                        <Label fx:id="buyerUsernameLabel" text="@user" minWidth="-Infinity" styleClass="buyer-user-sub"/>
+                    </VBox>
+                    <Button text="Keluar" minWidth="-Infinity" onAction="#handleLogout" styleClass="btn-outline"/>
+                </HBox>
+            </HBox>
+        </StackPane>
+    </top>
+
+    <center>
+        <StackPane fx:id="buyerContentContainer"/>
+    </center>
+</BorderPane>
